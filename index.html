@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LANSERS — Portofolio Short-Form Video Editor</title>
+  <meta name="description" content="Portofolio solo freelance video editor spesialis Short-Form Video vertikal (9:16). Layanan editing mulai Rp50.000.">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var initial = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.setAttribute('data-theme', initial);
+      } catch (e) {
+        d.setAttribute('data-theme', 'light');
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('motion');
+        setTimeout(function () {
+          if (!window.gsap) d.classList.remove('motion');
+        }, 2500);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75,900&family=TikTok+Sans:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+  <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" data-brand-name>LANSERS</a>
+
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="link" href="#tentang">Tentang</a>
+      <a class="link" href="#preview">Preview</a>
+      <a class="link" href="#prinsip">Prinsip</a>
+      <a class="link" href="#layanan">Layanan</a>
+      <a class="link" href="#kontak">Kontak</a>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        id="theme-toggle"
+        class="utility-btn theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Aktifkan tema gelap"
+      >
+        <span class="theme-toggle__icons" aria-hidden="true">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </span>
+        <span class="utility-btn__label theme-toggle__label">Gelap</span>
+      </button>
+
+      <button
+        id="motion-toggle"
+        class="utility-btn motion-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Jeda animasi latar"
+      >
+        <svg data-icon="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+        <svg data-icon="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" hidden>
+          <polygon points="6,4 20,12 6,20"></polygon>
+        </svg>
+        <span class="utility-btn__label motion-toggle__label">Jeda</span>
+      </button>
+
+      <a class="btn btn--accent header-cta" href="#kontak">Pesan Edit</a>
+
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        Menu
+      </button>
+    </div>
+
+    <div class="menu" id="mobile-menu" hidden>
+      <nav aria-label="Navigasi seluler">
+        <a href="#tentang">Tentang</a>
+        <a href="#preview">Preview</a>
+        <a href="#prinsip">Prinsip</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a class="btn btn--accent" href="#kontak">Pesan Edit</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section id="top" class="hero on-photo" aria-labelledby="hero-heading">
+      <div class="hero__stage">
+        <img
+          class="hero__photo"
+          data-img="hero"
+          src="assets/images/hero.jpg"
+          alt="Suasana studio sinema gelap dengan kamera dan pencahayaan hangat"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        >
+
+        <div class="hero__type">
+          <div class="hero__stack fills">
+            <h1 id="hero-heading" class="hero__title">
+              <span class="row"><span class="fill" data-hero-line="1" style="--len:10">Portofolio</span></span>
+              <span class="row"><span class="fill" data-hero-line="2" style="--len:10">Portofolio</span></span>
+            </h1>
+
+            <p class="row" aria-hidden="true">
+              <span class="fill" data-hero-line="1" style="--len:10">Portofolio</span>
+            </p>
+            <p class="row" aria-hidden="true">
+              <span class="fill" data-hero-line="2" style="--len:10">Portofolio</span>
+            </p>
+          </div>
+        </div>
+
+        <img
+          class="hero__window"
+          data-img="hero"
+          src="assets/images/hero.jpg"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+        >
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION (Editorial Burgundy Accent Surface) -->
+    <section id="tentang" class="about on-accent" aria-label="Tentang Editor">
+      <div class="about__grid">
+        <p id="about-lead" class="about__lead lead" data-lines></p>
+
+        <figure class="about__photo">
+          <img
+            data-img="about"
+            data-parallax="8"
+            src="assets/images/about.jpg"
+            alt="Meja kerja editing video dengan monitor color grading dan headphone studio"
+            width="900"
+            height="1200"
+            loading="lazy"
+          >
+        </figure>
+
+        <div class="about__foot">
+          <ul id="facts-list" class="facts"></ul>
+          <a id="about-cta" class="btn btn--on-accent" href="#preview">Lihat Preview Karya</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PREVIEW HASIL EDITING SAYA (6 Pure 9:16 Video Cards, Zero Text Overlay) -->
+    <section id="preview" class="reels" aria-labelledby="preview-heading">
+      <div class="reels__pin">
+        <div id="reels-head-slot" class="reels__head">
+          <h2 id="preview-heading" class="h2">Preview Hasil Editing Saya</h2>
+
+          <div class="reels__head-actions">
+            <p id="preview-desc" class="reels__desc"></p>
+            <a id="preview-cta" class="link" href="#layanan">Lihat paket layanan</a>
+
+            <div class="reels__nav" aria-label="Navigasi geser preview video">
+              <button id="reels-prev" class="reels__nav-btn" type="button" aria-label="Geser ke preview sebelumnya">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="square" stroke-linejoin="miter"></path>
+                </svg>
+              </button>
+              <button id="reels-next" class="reels__nav-btn" type="button" aria-label="Geser ke preview berikutnya">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="square" stroke-linejoin="miter"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="reels-track" class="reels__track" tabindex="0" role="region" aria-label="Galeri preview hasil editing video">
+          <!-- 6 pure 9:16 video cards injected cleanly by app.js from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRINSIP KERJA SECTION -->
+    <section id="prinsip" class="values" aria-labelledby="principles-heading">
+      <div class="head">
+        <h2 id="principles-heading" class="h2">Prinsip Kerja</h2>
+        <p id="principles-desc"></p>
+      </div>
+      <ol id="principles-list" class="values__list fills"></ol>
+    </section>
+
+    <!-- 5. LAYANAN & HARGA SECTION -->
+    <section id="layanan" class="services" aria-labelledby="services-heading">
+      <div class="head">
+        <h2 id="services-heading" class="h2">Layanan Editing</h2>
+        <p id="services-desc"></p>
+      </div>
+      <div id="plans-grid" class="plans"></div>
+    </section>
+
+    <!-- 6. KONTAK SECTION (Email, WhatsApp, Discord) -->
+    <section id="kontak" class="contact on-photo" aria-labelledby="contact-heading">
+      <img
+        class="contact__photo"
+        data-img="contact"
+        src="assets/images/contact.jpg"
+        alt="Ruang post-produksi video dengan pencahayaan studio hangat"
+        width="1600"
+        height="900"
+        loading="lazy"
+      >
+
+      <div class="contact__body">
+        <h2 id="contact-heading" class="h2">Mulai Proyekmu</h2>
+        <p id="contact-lead" class="contact__lead"></p>
+
+        <div class="contact__card">
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd><a id="contact-email" class="link" href="mailto:editor@contoh-email.com">editor@contoh-email.com</a></dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a id="contact-wa" class="link" href="#" target="_blank" rel="noopener noreferrer">+62 812-3456-7890</a></dd>
+            </div>
+            <div>
+              <dt>Discord</dt>
+              <dd class="contact__discord-row">
+                <span id="contact-discord">lansers</span>
+                <button
+                  id="copy-discord-btn"
+                  class="copy-chip"
+                  type="button"
+                  data-copied="false"
+                  aria-label="Salin username Discord"
+                >
+                  <span class="copy-chip__icons" aria-hidden="true">
+                    <svg class="copy-chip__icon copy-chip__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="11" height="11"></rect>
+                      <path d="M5 15H4V4h11v1"></path>
+                    </svg>
+                    <svg class="copy-chip__icon copy-chip__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="copy-chip__label">Salin</span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="contact__btns">
+            <a id="contact-wa-btn" class="btn btn--accent" href="#" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+            <a id="contact-email-btn" class="btn btn--line" href="mailto:editor@contoh-email.com">Kirim Email</a>
+            <a id="contact-discord-link" class="btn btn--line" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka Discord</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__type">
+        <div class="ticker contact__ticker" data-ticker data-dir="rev" data-ticker-id="contact-closing">
+          <p class="ticker__track"></p>
+        </div>
+        <div class="fills">
+          <p class="row" aria-hidden="true">
+            <span id="closing-word" class="fill" style="--len:11">Siap Tayang</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ticker footer__ticker" data-ticker data-dir="rev" data-ticker-id="footer">
+      <p class="ticker__track"></p>
+    </div>
+
+    <div class="footer__grid">
+      <a class="brand" href="#top" data-brand-name>LANSERS</a>
+      <p id="footer-about" class="footer__about"></p>
+      <nav class="footer__nav" aria-label="Navigasi footer">
+        <a class="link" href="#tentang">Tentang</a>
+        <a class="link" href="#preview">Preview</a>
+        <a class="link" href="#prinsip">Prinsip</a>
+        <a class="link" href="#layanan">Layanan</a>
+        <a class="link" href="#kontak">Kontak</a>
+      </nav>
+      <p class="footer__small">
+        <span id="footer-copy"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- NATIVE <dialog> LIGHTBOX FOR PREVIEW VIDEOS -->
+  <dialog id="reel-lightbox" class="reel-lightbox on-photo" aria-label="Pemutar preview hasil editing">
+    <div class="lightbox__frame">
+      <div class="lightbox__bar">
+        <span id="lightbox-counter" class="lightbox__counter">01 / 06</span>
+        <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Tutup pemutar video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+
+      <div class="lightbox__stage">
+        <video id="lightbox-video" class="lightbox__video" controls playsinline></video>
+        <div id="lightbox-empty" class="lightbox__empty" hidden>
+          <div class="lightbox__empty-card">
+            <p class="lightbox__empty-title">Video belum dimasukkan</p>
+            <p class="lightbox__empty-desc">
+              Taruh file video vertikal (.mp4 atau .webm) kamu di
+              <code id="lightbox-empty-path">assets/videos/short-1.mp4</code>
+              atau ubah path-nya di <code>config.js</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lightbox__controls">
+        <button id="lightbox-prev" class="btn btn--line" type="button" aria-label="Video sebelumnya">Sebelumnya</button>
+        <button id="lightbox-next" class="btn btn--accent" type="button" aria-label="Video berikutnya">Berikutnya</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
