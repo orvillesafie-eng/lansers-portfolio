@@ -1,28 +1,23 @@
-# Portofolio Video Editor (Short-Form 9:16)
+# Lanser × Faylorra — Portofolio Promosi Server Minecraft
 
-Website portofolio statis modular — cukup buka `index.html` di browser atau upload langsung ke GitHub Pages / Netlify / Vercel tanpa proses build.
+Website portofolio duo kreatif **Lanser** (Video Editor) & **Faylorra** (Voice Actor) untuk layanan produksi video promosi Short-Form khusus server Minecraft.
+
+- **Website Live**: https://orvillesafie-eng.github.io/lansers-portfolio/
 
 ## Cara Custom Sendiri (3 Langkah)
 
-1. **Ganti data teks, harga & kontak**
-   Buka file `config.js` di editor teks (Notepad / VS Code):
-   - Ubah `brand.name` dengan nama atau studio pribadimu.
-   - Ubah `contact.email`, `contact.whatsapp.number` (format `628...`), dan `contact.discord.username` (opsional isi `inviteUrl` jika punya link server/profil).
-   - Sesuaikan paket harga di bagian `services.plans` kapan saja.
+1. **Edit teks, detail tim, harga & kontak** di `config.js`:
+   - Ubah bio, peran, atau 3 keahlian masing-masing kru di bagian `crew.members`.
+   - Ubah paket layanan (Basic Short Rp100.000, Pro Short Rp150.000, Bundle Promosi Rp480.000) di `services.plans`.
+   - Ubah Email, nomor WhatsApp (`628...`), dan username Discord di bagian `contact`.
 
-2. **Ganti gambar sesuai keinginanmu**
-   Timpa file gambar yang ada di folder `assets/images/` (atau tambahkan gambar baru lalu sesuaikan nama filenya di `config.js`):
-   - `assets/images/hero.jpg` — Background utama Hero (di belakang tulisan `PORTOFOLIO`)
-   - `assets/images/about.jpg` — Foto potret 3:4 di section Tentang
-   - `assets/images/contact.jpg` — Background section Kontak
-   - `assets/images/reel-1.jpg` s.d. `reel-6.jpg` — Thumbnail/poster vertikal 9:16 sebelum video dimuat
+2. **Ganti foto sesuai keinginanmu** di folder `assets/images/`:
+   - `hero.jpg` — Background Hero
+   - `about.jpg` — Foto potret 3:4 di section Tentang
+   - `crew-lanser.jpg` — Foto Kartu Pengenal **Lanser** (Video Editor)
+   - `crew-faylorra.jpg` — Foto Kartu Pengenal **Faylorra** (Voice Actor)
+   - `contact.jpg` — Background section Kontak
+   - `reel-1.jpg` s.d. `reel-6.jpg` — Poster preview untuk 6 video karya
 
-3. **Tambahkan video hasil editing kamu sendiri**
-   Taruh file video vertikal 9:16 (`.mp4` atau `.webm`) di folder `assets/videos/` dengan nama:
-   - `short-1.mp4`
-   - `short-2.mp4`
-   - `short-3.mp4`
-   - `short-4.mp4`
-   - `short-5.mp4`
-   - `short-6.mp4`
-   Ingin menambah lebih dari 6 video? Cukup salin satu blok objek di array `preview.videos` pada `config.js`.
+3. **Ganti atau tambah video karya** di folder `assets/videos/`:
+   - `short-1.mp4` s.d. `short-6.mp4` (format H.264 `.mp4` atau `.webm`; lightbox otomatis menyesuaikan rasio vertikal 9:16 maupun landscape 16:9).
