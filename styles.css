@@ -893,33 +893,21 @@ p {
   font-weight: inherit;
 }
 
-/* Crisp Royal Sapphire & Warm Gold kinetic letters that remain legible over bright or dark hero photos */
+/* Clean Royal Sapphire & Warm Champagne Gold kinetic letters (no stroke) */
 .hero__stack .fill {
   color: var(--sapphire-600);
-  paint-order: stroke fill;
-  -webkit-text-stroke: 2.5px rgba(247, 248, 252, 0.82);
-  text-shadow: 0 3px 18px rgba(11, 16, 29, 0.22);
 }
 
 .hero__stack .fill--gold {
-  color: #8f6412;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 2.5px rgba(247, 248, 252, 0.88);
-  text-shadow: 0 3px 18px rgba(11, 16, 29, 0.24);
+  color: #b48222;
 }
 
 [data-theme='dark'] .hero__stack .fill {
   color: #2563eb;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 3.5px rgba(11, 16, 29, 0.94);
-  text-shadow: 0 4px 24px rgba(11, 16, 29, 0.7);
 }
 
 [data-theme='dark'] .hero__stack .fill--gold {
   color: var(--gold-400);
-  paint-order: stroke fill;
-  -webkit-text-stroke: 3.5px rgba(11, 16, 29, 0.95);
-  text-shadow: 0 4px 26px rgba(11, 16, 29, 0.8);
 }
 
 .hero__stage::after {
