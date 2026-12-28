@@ -69,21 +69,21 @@
 
   --grain-overlay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  /* Typography: Cinzel (formal monumental capitals) + Playfair Display (crew names) + Garet (body/UI) */
-  --f-display: 'Cinzel', Georgia, 'Times New Roman', serif;
-  --f-editorial: 'Playfair Display', Georgia, serif;
-  --f-text: 'Garet', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Formal 2-font editorial system (/better-typography): Playfair Display (serif) + Plus Jakarta Sans (sans) */
+  --f-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --f-editorial: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --f-text: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Kinetic full-width fill ratios tuned specifically for Cinzel Roman capitals */
-  --k: 0.72;
-  --cap: 0.72;
+  /* Kinetic full-width fill ratios tuned for Playfair Display uppercase */
+  --k: 0.62;
+  --cap: 0.71;
   --r: 0.215;
 
-  --fs-body: clamp(1rem, 0.3vw + 0.88rem, 1.125rem);
-  --fs-lead: clamp(1.375rem, 2.5vw, 2.5rem);
-  --fs-h2: clamp(2.25rem, 5.2vw, 4.75rem);
-  --fs-h3: clamp(1.45rem, 2.1vw, 2.05rem);
-  --fs-tick: clamp(0.875rem, 1.2vw, 1.125rem);
+  --fs-body: clamp(1rem, 0.25vw + 0.92rem, 1.0625rem);
+  --fs-lead: clamp(1.3rem, 2vw, 2.05rem);
+  --fs-h2: clamp(2.125rem, 4.4vw, 3.85rem);
+  --fs-h3: clamp(1.375rem, 1.85vw, 1.85rem);
+  --fs-tick: clamp(0.875rem, 1.05vw, 1rem);
 
   --pad: clamp(16px, 4.2vw, 64px);
   --edge: clamp(8px, 1.2vw, 18px);
@@ -336,12 +336,13 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-block-end: 0.85rem;
+  margin-block-end: 0.75rem;
   font-family: var(--f-text);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.3;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--color-gold-text);
 }
 
@@ -359,21 +360,19 @@ ol {
 
 .h2 {
   font-family: var(--f-display);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
   font-size: var(--fs-h2);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .h3 {
   font-family: var(--f-display);
   font-weight: 700;
-  text-transform: uppercase;
   font-size: var(--fs-h3);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -391,16 +390,16 @@ p {
 
 .lead {
   font-size: var(--fs-lead);
-  line-height: 1.28;
+  line-height: 1.45;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .figure {
-  font-family: var(--f-display);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-family: var(--f-text);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -409,11 +408,11 @@ p {
   overflow: hidden;
   white-space: nowrap;
   font-family: var(--f-text);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   font-size: var(--fs-tick);
-  line-height: 1.15;
-  padding-block: 0.78em;
+  line-height: 1.2;
+  padding-block: 0.8em;
   letter-spacing: 0.08em;
 }
 
@@ -600,10 +599,10 @@ p {
 
 .brand {
   font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-  letter-spacing: 0.01em;
-  line-height: 1;
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
   min-height: 44px;
@@ -615,12 +614,12 @@ p {
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.5vw, 22px);
+  gap: clamp(14px, 1.6vw, 24px);
   margin-inline-start: auto;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .nav .link {
@@ -856,16 +855,9 @@ p {
   transform: scale(1.08);
 }
 
-.hero__window-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 0 2px #d5b36e) drop-shadow(0 14px 32px rgba(11, 16, 29, 0.34));
-}
-
 .hero__window {
   --dd: 22vmin;
+  z-index: 2;
   background: none;
   clip-path: polygon(
     50% calc(50% - var(--dd)),
@@ -994,7 +986,7 @@ p {
 }
 
 .about__lead {
-  max-width: 30ch;
+  max-width: 34ch;
 }
 
 .about__photo {
@@ -1042,9 +1034,9 @@ p {
 
 .facts strong {
   display: block;
-  font-size: clamp(2.125rem, 4vw, 3.375rem);
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
   color: var(--gold-300);
-  margin-block-end: 0.22em;
+  margin-block-end: 0.35em;
   white-space: nowrap;
 }
 
@@ -1052,7 +1044,7 @@ p {
   display: block;
   max-width: 24ch;
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.58;
   color: oklch(0.97 0.01 240 / 0.92);
 }
 
@@ -1112,22 +1104,23 @@ p {
 }
 
 .reels__head {
-  flex: 0 0 min(36vw, 460px);
+  flex: 0 0 min(36vw, 450px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   padding-block: 8px;
   padding-inline-end: clamp(8px, 2.5vw, 36px);
 }
 
 .reels__head .h2 {
   color: var(--color-accent-text);
-  font-size: clamp(2.25rem, 4.4vw, 4.125rem);
+  font-size: clamp(2.125rem, 4vw, 3.65rem);
 }
 
 .reels__desc {
-  max-width: 34ch;
+  max-width: 38ch;
+  line-height: 1.65;
   color: var(--color-text-muted);
 }
 
@@ -1135,7 +1128,8 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 16px;
+  margin-block-start: 8px;
 }
 
 .reels__nav {
@@ -1307,16 +1301,19 @@ html:not(.motion) .reel-card {
   row-gap: 18px;
   align-items: end;
   padding-inline: var(--pad);
-  margin-block-end: clamp(40px, 5.5vw, 84px);
+  margin-block-end: clamp(44px, 5.5vw, 80px);
 }
 
 .head__title {
-  grid-column: 1 / 8;
+  grid-column: 1 / 7;
 }
 
 .head > p {
-  grid-column: 8 / 13;
-  max-width: 40ch;
+  grid-column: 7 / 13;
+  max-width: 48ch;
+  justify-self: end;
+  line-height: 1.65;
+  padding-block-end: 0.2rem;
 }
 
 .crew .head .h2 {
@@ -1501,7 +1498,7 @@ html:not(.motion) .reel-card {
 
 .id-card__tagline {
   font-size: 0.9375rem;
-  line-height: 1.55;
+  line-height: 1.62;
   color: #c2cce0;
   margin-block-end: 24px;
 }
@@ -1609,7 +1606,7 @@ html:not(.motion) .reel-card {
 
 .id-card__bio {
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: #e6ecf8;
 }
 
@@ -1779,18 +1776,23 @@ html:not(.motion) .reel-card {
 
 .value__text {
   color: var(--ivory-50);
-  width: min(100%, 44ch);
-  margin-block-start: clamp(26px, 2.8vw, 44px);
+  width: min(100%, 48ch);
+  margin-block-start: clamp(24px, 2.6vw, 40px);
   margin-inline-start: auto;
   margin-inline-end: var(--pad);
-  font-size: clamp(0.975rem, 1.1vw, 1.15rem);
-  line-height: 1.58;
+  font-size: clamp(0.975rem, 0.35vw + 0.9rem, 1.0625rem);
+  line-height: 1.65;
 }
 
 @media (max-width: 767px) {
   .head__title,
   .head > p {
     grid-column: 1 / -1;
+  }
+  .head > p {
+    justify-self: start;
+    max-width: 56ch;
+    padding-block-end: 0;
   }
   .values__list {
     --r: 0.24;
@@ -1872,15 +1874,15 @@ html:not(.motion) .reel-card {
 }
 
 .step h3 {
-  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-size: clamp(1.375rem, 1.9vw, 1.8rem);
   color: var(--color-accent-text);
 }
 
 .step p {
   margin-block-start: 10px;
-  max-width: 28ch;
+  max-width: 30ch;
   font-size: 0.95rem;
-  line-height: 1.58;
+  line-height: 1.65;
   color: var(--color-text-muted);
 }
 
@@ -1936,8 +1938,8 @@ html:not(.motion) .reel-card {
 .plan {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: clamp(26px, 2.6vw, 38px);
+  gap: 18px;
+  padding: clamp(28px, 2.8vw, 40px);
   border: 1.5px solid var(--color-border-subtle);
   border-radius: var(--radius-card);
   background: var(--color-surface-elev);
@@ -1993,7 +1995,7 @@ html:not(.motion) .reel-card {
 }
 
 .plan h3 {
-  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+  font-size: clamp(1.5rem, 2vw, 1.95rem);
 }
 
 .plan__price {
@@ -2003,8 +2005,8 @@ html:not(.motion) .reel-card {
 }
 
 .plan__price strong {
-  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
-  line-height: 1;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.05;
 }
 
 .plan--main .plan__price strong {
@@ -2013,8 +2015,8 @@ html:not(.motion) .reel-card {
 
 .plan__price span {
   text-transform: uppercase;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--color-text-muted);
 }
@@ -2024,8 +2026,8 @@ html:not(.motion) .reel-card {
 }
 
 .plan__note {
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.62;
   color: var(--color-text-muted);
 }
 
@@ -2038,7 +2040,8 @@ html:not(.motion) .reel-card {
   flex-direction: column;
   gap: 12px;
   border-block-start: 1.5px solid var(--color-border-subtle);
-  padding-block-start: 18px;
+  padding-block-start: 20px;
+  margin-block-end: 8px;
 }
 
 .plan--main ul {
@@ -2049,8 +2052,8 @@ html:not(.motion) .reel-card {
   display: flex;
   gap: 12px;
   align-items: baseline;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .plan li::before {
@@ -2132,9 +2135,9 @@ html:not(.motion) .reel-card {
 }
 
 .contact__lead {
-  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
-  line-height: 1.55;
-  max-width: 38ch;
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  line-height: 1.65;
+  max-width: 44ch;
   color: oklch(0.95 0.01 240 / 0.92);
 }
 
@@ -2144,7 +2147,7 @@ html:not(.motion) .reel-card {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: clamp(24px, 2.5vw, 36px);
+  padding: clamp(26px, 2.6vw, 38px);
   border-radius: var(--radius-card);
   background: var(--color-surface-elev);
   border: 1.5px solid var(--color-border-subtle);
@@ -2153,21 +2156,22 @@ html:not(.motion) .reel-card {
 
 .contact__card dl {
   display: grid;
-  gap: 20px;
+  gap: 22px;
 }
 
 .contact__card dt {
   text-transform: uppercase;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--color-gold-text);
 }
 
 .contact__card dd {
-  margin-block-start: 4px;
-  font-size: clamp(1rem, 1.2vw, 1.1875rem);
-  line-height: 1.4;
+  margin-block-start: 5px;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.48;
   overflow-wrap: anywhere;
 }
 
@@ -2509,7 +2513,8 @@ html:not(.motion) .reel-card {
 
 .footer__about {
   grid-column: 5 / 9;
-  max-width: 38ch;
+  max-width: 42ch;
+  line-height: 1.65;
   color: var(--color-text-muted);
 }
 
@@ -2520,9 +2525,9 @@ html:not(.motion) .reel-card {
   gap: 10px 20px;
   align-content: start;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .footer__small {

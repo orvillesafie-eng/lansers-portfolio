@@ -20,7 +20,7 @@ window.PORTFOLIO_CONFIG = {
     copyrightYear: "2026",
   },
 
-  // 2. HERO SECTION (Full-width kinetic Cinzel display + center diamond reveal)
+  // 2. HERO SECTION (Full-width kinetic Playfair Display + flat center diamond reveal)
   hero: {
     lineOne: "Portofolio",
     lineTwo: "Portofolio",
@@ -145,7 +145,7 @@ window.PORTFOLIO_CONFIG = {
     ],
   },
 
-  // 7. SECTION PRINSIP KERJA (Full-width kinetic Cinzel rubber-band)
+  // 7. SECTION PRINSIP KERJA (Full-width kinetic Playfair Display rubber-band)
   principles: {
     eyebrow: "04 · Prinsip Kerja",
     heading: "Prinsip Kerja",
