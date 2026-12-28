@@ -1,13 +1,13 @@
-# Strategi Webfont Garet + Playfair Display dan Pita Editorial Statis (WCAG 2.2.2)
+# Strategi Tipografi Cinzel + Garet dan Ticker Footer Berjalan Lambat
 
-Untuk memenuhi gaya tipografi formal dengan font utama **Garet** sekaligus menghapus tombol jeda animasi di header, kami memuat **Garet** (bobot Book 400 dan Heavy 800 via CDNFonts) dengan fallback **Plus Jakarta Sans** (Google Fonts) untuk bobot menengah 500–600 agar browser tidak melakukan *faux bold* sintetis, dipasangkan dengan **Playfair Display** untuk judul display formal pada Hero dan Prinsip Kerja. Setelah tombol jeda animasi dihapus, seluruh teks berjalan (*marquee ticker*) di Kontak dan Footer diubah menjadi pita tipografi statis editorial agar halaman tetap patuh pada kriteria WCAG 2.2.2 (*Pause, Stop, Hide*) tanpa memerlukan kontrol jeda terpisah.
+Kami memadukan **Cinzel** (serif kapital formal-arsitektural) untuk tipografi monumental *full-width* pada Hero (`PORTOFOLIO` + jendela diamond) dan `Prinsip Kerja` (*rubber-band* kinetik), **Playfair Display** untuk nama kru bergaya editorial pada Kartu Pengenal, serta **Garet** (bobot Book 400 & Heavy 800 via CDNFonts dengan fallback **Plus Jakarta Sans** untuk bobot 500–600) untuk teks antarmuka. Atas permintaan eksplisit pemilik proyek, pita footer memakai ticker berjalan terus-menerus bertempo lambat tanpa tombol jeda manual, sementara preferensi sistem operasi `prefers-reduced-motion: reduce` tetap dipatuhi agar pengguna sensitif gerak tidak terdampak.
 
 ## Considered Options
 
-- **Garet saja untuk semua bobot dan display**: Ditolak karena versi gratis Garet hanya menyediakan 2 bobot (400 & 800) sehingga bobot 500/600 akan disintesis browser, dan satu jenis sans geometris untuk semua level mengurangi nuansa formal yang diminta pada Hero & Prinsip Kerja.
-- **Mempertahankan marquee berjalan tanpa tombol Jeda**: Ditolak karena konten bergerak terus-menerus lebih dari 5 detik tanpa kontrol jeda melanggar WCAG 2.2.2 (temuan `HIGH` pada audit `/better-interface`).
+- **Pita statis di footer (pendekatan sebelumnya)**: Ditolak karena pemilik secara eksplisit menginginkan teks berjalan terus-menerus bertempo lambat di bagian footer sebagai ritme visual penutup.
+- **Menghidupkan kembali tombol Jeda Animasi di header**: Ditolak karena pemilik meminta header tetap bersih tanpa tombol Jeda.
 
 ## Consequences
 
-- Tampilan teks UI tetap menggunakan estetika geometris Garet dengan ketajaman penuh di semua bobot, sementara Hero dan Prinsip Kerja memiliki karakter editorial formal yang kontras.
-- Header menjadi lebih bersih tanpa tombol Jeda Animasi, sementara aksesibilitas gerak tetap 100% terjaga.
+- Hero dan Prinsip Kerja kembali memiliki karakter kinetik *full-width* seperti referensi HTML asli dengan nuansa jauh lebih formal dan profesional.
+- Audit `/better-interface` akan mencatat secara transparan bahwa ticker footer berjalan tanpa kontrol jeda UI (pilihan sadar pemilik), sambil tetap menghentikan gerak penuh saat `prefers-reduced-motion: reduce` aktif.

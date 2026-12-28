@@ -1,15 +1,15 @@
-# Lanser × Faylorra — Portofolio Promosi Server Minecraft
+# Lansers × Faylorra — Portofolio Promosi Server Minecraft
 
-Portofolio web untuk duo kreatif **Lanser × Faylorra** yang menawarkan layanan produksi video promosi berdurasi pendek untuk server Minecraft, memadukan penyuntingan visual dan pengisian suara (*voice acting*).
+Portofolio web untuk duo kreatif **Lansers × Faylorra** yang menawarkan layanan produksi video promosi berdurasi pendek untuk server Minecraft, memadukan penyuntingan visual dan pengisian suara (*voice acting*).
 
 ## Language
 
 **Duo Kreatif**:
-Tim dua orang (**Lanser** dan **Faylorra**) pemilik portofolio yang bekerja bersama dalam setiap proyek **Promosi Server Minecraft**.
+Tim dua orang (**Lansers** dan **Faylorra**) pemilik portofolio yang bekerja bersama dalam setiap proyek **Promosi Server Minecraft**.
 _Avoid_: Solo editor, agensi besar
 
 **Video Editor**:
-Peran **Lanser** dalam **Duo Kreatif** yang bertanggung jawab atas alur visual, pemotongan (*pacing*), *motion graphics*, *color grading*, dan *sound design*.
+Peran **Lansers** dalam **Duo Kreatif** yang bertanggung jawab atas alur visual, pemotongan (*pacing*), *motion graphics*, *color grading*, dan *sound design*.
 _Avoid_: Tukang edit, kameramen
 
 **Voice Actor**:
@@ -25,8 +25,12 @@ Video berdurasi pendek (maksimal 60 detik) berformat vertikal (9:16) atau cuplik
 _Avoid_: Klip acak, video panjang
 
 **Kartu Pengenal Tim**:
-Representasi profil interaktif berbentuk tanda pengenal studio untuk masing-masing anggota **Duo Kreatif** (**Lanser** dan **Faylorra**) yang menampilkan foto, peran, dan keahlian utama.
+Representasi profil interaktif berbentuk tanda pengenal studio untuk masing-masing anggota **Duo Kreatif** (**Lansers** dan **Faylorra**) yang menampilkan foto, peran, ID terverifikasi, dan keahlian utama di sisi belakang.
 _Avoid_: Daftar staf, bio teks biasa
+
+**Alur Kerja**:
+Empat tahapan produksi terstruktur dari pengiriman detail server Minecraft hingga penyerahan file video promosi siap tayang.
+_Avoid_: Jadwal mingguan, antrean acak
 
 **Preview Karya**:
 Cuplikan **Short-Form Video** hasil kolaborasi **Duo Kreatif** yang ditampilkan murni secara visual tanpa teks overlay di atas kartu, dan dapat diputar penuh bersuara saat dipilih.

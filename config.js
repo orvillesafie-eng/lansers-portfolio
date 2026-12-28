@@ -1,34 +1,27 @@
 /**
  * =============================================================================
- * KONFIGURASI UTAMA PORTOFOLIO DUO — LANSER × FAYLORRA
+ * KONFIGURASI UTAMA PORTOFOLIO DUO — LANSERS × FAYLORRA
  * Layanan Promosi Server Minecraft (Video Editing + Voice Acting)
  * =============================================================================
- * Ubah isi file ini kapan saja tanpa perlu mengedit HTML atau CSS:
- * - Nama brand, bio, dan statistik singkat
- * - Foto latar Hero, Tentang, Kontak, serta Foto Kartu Pengenal Lanser & Faylorra
- * - Daftar 6 video di section "Preview Hasil Editing & Voice Over"
- * - Detail peran & keahlian Tim (Kartu Pengenal 3D)
- * - 4 Prinsip Kerja
- * - 3 Paket Layanan Promosi Server Minecraft
- * - Kontak Email, WhatsApp, dan Discord
+ * Semua teks, foto, video, kru, prinsip kerja, alur order, paket harga, dan
+ * kontak dapat diubah langsung dari satu file ini.
  * =============================================================================
  */
 
 window.PORTFOLIO_CONFIG = {
   // 1. IDENTITAS DUO & BRAND
   brand: {
-    name: "Lanser × Faylorra",
-    siteTitle: "Lanser × Faylorra — Portofolio Promosi Server Minecraft",
+    name: "Lansers × Faylorra",
+    siteTitle: "Lansers × Faylorra — Portofolio Promosi Server Minecraft",
     metaDescription:
-      "Portofolio resmi duo Lanser (Video Editor) & Faylorra (Voice Actor). Layanan video promosi Short-Form khusus server Minecraft mulai dari Rp100.000.",
+      "Portofolio resmi duo Lansers (Video Editor) & Faylorra (Voice Actor). Layanan video promosi Short-Form khusus server Minecraft mulai Rp100.000.",
     footerBio:
-      "Duo kreatif Lanser (Video Editor) & Faylorra (Voice Actor) — membantu server Minecraft tampil menonjol lewat video promosi Short-Form bervisual tajam dan suara berkarakter.",
+      "Duo kreatif Lansers (Video Editor) & Faylorra (Voice Actor) — membantu server Minecraft tampil menonjol lewat video promosi Short-Form bervisual tajam dan suara berkarakter.",
     copyrightYear: "2026",
   },
 
-  // 2. HERO SECTION (Display formal Playfair Display, tanpa teks berjalan)
+  // 2. HERO SECTION (Full-width kinetic Cinzel display + center diamond reveal)
   hero: {
-    eyebrow: "Lanser × Faylorra · Promosi Server Minecraft",
     lineOne: "Portofolio",
     lineTwo: "Portofolio",
   },
@@ -37,7 +30,7 @@ window.PORTFOLIO_CONFIG = {
   images: {
     hero: {
       src: "assets/images/hero.jpg",
-      alt: "Suasana studio produksi sinema gelap dengan kamera dan pencahayaan hangat",
+      alt: "Latar utama portofolio Lansers dan Faylorra",
     },
     about: {
       src: "assets/images/about.jpg",
@@ -51,12 +44,13 @@ window.PORTFOLIO_CONFIG = {
 
   // 4. SECTION TENTANG DUO
   about: {
-    lead: "Kami adalah duo kreatif Lanser dan Faylorra yang memadukan editing visual presisi dengan voice acting berkarakter untuk membuat video promosi server Minecraft yang memancing pemain baru langsung join.",
+    eyebrow: "01 · Tentang Kami",
+    lead: "Kami adalah duo kreatif Lansers dan Faylorra yang memadukan editing visual presisi dengan voice acting berkarakter untuk membuat video promosi server Minecraft yang memancing pemain baru langsung join.",
     ctaLabel: "Lihat Preview Karya",
     facts: [
       {
         value: "2 Kru",
-        label: "Kolaborasi langsung Video Editor (Lanser) & Voice Actor (Faylorra)",
+        label: "Kolaborasi langsung Video Editor (Lansers) & Voice Actor (Faylorra)",
       },
       {
         value: "60 dtk",
@@ -69,8 +63,9 @@ window.PORTFOLIO_CONFIG = {
     ],
   },
 
-  // 5. SECTION PREVIEW HASIL EDITING & VOICE OVER (6 Video Murni Tanpa Teks Overlay)
+  // 5. SECTION PREVIEW HASIL KARYA (6 Video Murni Tanpa Teks Overlay)
   preview: {
+    eyebrow: "02 · Preview Karya",
     heading: "Preview Hasil Karya",
     description:
       "Geser untuk melihat 6 cuplikan video promosi & editing kami. Pilih video mana saja untuk memutarnya lengkap dengan suara asli.",
@@ -109,19 +104,22 @@ window.PORTFOLIO_CONFIG = {
     ],
   },
 
-  // 6. SECTION TIM / KRU (Kartu Pengenal 3D ber-Lanyard — foto bisa diganti sendiri!)
+  // 6. SECTION TIM / KRU (Kartu Pengenal Studio Bingkai Emas Ganda — foto bisa diganti sendiri!)
   crew: {
+    eyebrow: "03 · Tim Kreatif",
     heading: "Tim di Balik Layar",
     description:
-      "Dua peran yang saling melengkapi dalam satu alur produksi. Arahkan kursor untuk efek kartu studio, lalu klik atau ketuk kartu pengenal untuk melihat detail peran dan keahlian masing-masing.",
+      "Dua peran yang saling melengkapi dalam satu alur produksi. Arahkan kursor untuk efek kilau kartu, lalu klik atau ketuk kartu pengenal untuk membalik dan melihat detail keahlian masing-masing.",
+    headerPrefix: "MINECRAFT PROMO CREW",
     members: [
       {
-        id: "PASS · 01",
-        name: "Lanser",
+        passLabel: "PASS 01",
+        verifiedId: "VERIFIED CREW · ID: MC-01",
+        name: "Lansers",
         role: "Video Editor",
         photo: "assets/images/crew-lanser.jpg",
-        photoAlt: "Potret ruang kerja editing video milik Lanser",
-        tagline: "Mengubah gameplay server Minecraft jadi tontonan padat dan berenergi.",
+        photoAlt: "Lansers sedang mengedit video promosi server Minecraft di ruang studio",
+        tagline: "Mengubah gameplay server Minecraft jadi tontonan padat, sinematik, dan berenergi.",
         bio: "Bertanggung jawab penuh pada alur visual, ritme pemotongan, motion graphics, subtitle dinamis, color grading, serta penyelarasan musik dan sound effect agar setiap detik video promosi menjaga retensi penonton.",
         skills: [
           "Cutting & Pacing High-Retention",
@@ -130,12 +128,13 @@ window.PORTFOLIO_CONFIG = {
         ],
       },
       {
-        id: "PASS · 02",
+        passLabel: "PASS 02",
+        verifiedId: "VERIFIED CREW · ID: MC-02",
         name: "Faylorra",
         role: "Voice Actor",
         photo: "assets/images/crew-faylorra.jpg",
-        photoAlt: "Mikrofon kondensor studio untuk rekaman voice over Faylorra",
-        tagline: "Menghidupkan naskah promosi server lewat suara yang jernih dan memikat.",
+        photoAlt: "Faylorra sedang merekam narasi voice over promosi server Minecraft di studio",
+        tagline: "Menghidupkan narasi server Minecraft dengan suara berkarakter, epik, dan penuh emosi.",
         bio: "Mengisi seluruh narasi suara pada video promosi server Minecraft dengan artikulasi bersih, dinamika emosi yang tepat, dan karakter vokal yang membuat fitur unggulan servermu langsung melekat di ingatan calon pemain.",
         skills: [
           "Voice Over Promosi Server Minecraft",
@@ -146,8 +145,9 @@ window.PORTFOLIO_CONFIG = {
     ],
   },
 
-  // 7. SECTION PRINSIP KERJA (Judul display formal Playfair Display)
+  // 7. SECTION PRINSIP KERJA (Full-width kinetic Cinzel rubber-band)
   principles: {
+    eyebrow: "04 · Prinsip Kerja",
     heading: "Prinsip Kerja",
     description:
       "Empat standar kolaborasi visual dan suara yang selalu kami pegang agar video promosi server Minecraft kamu benar-benar ditonton sampai habis.",
@@ -155,12 +155,12 @@ window.PORTFOLIO_CONFIG = {
       {
         title: "Hook 3 Detik",
         description:
-          "Tiga detik pertama menentukan apakah calon pemain berhenti scroll atau lewat begitu saja. Lanser mengunci visual pembuka sementara Faylorra membuka narasi dengan intonasi yang langsung memancing rasa ingin tahu.",
+          "Tiga detik pertama menentukan apakah calon pemain berhenti scroll atau lewat begitu saja. Lansers mengunci visual pembuka sementara Faylorra membuka narasi dengan intonasi yang langsung memancing rasa ingin tahu.",
       },
       {
         title: "Ritme Tajam",
         description:
-          "Setiap potongan gameplay, transisi fitur server, hingga call-to-action IP server disusun rapat tanpa jeda membosankan agar durasi 60 detik terasa padat dan bikin penasaran.",
+          "Setiap potongan gameplay, transisi fitur server, hingga ajakan join IP server disusun rapat tanpa jeda membosankan agar durasi 60 detik terasa padat dan bikin penasaran.",
       },
       {
         title: "Audio Hidup",
@@ -175,11 +175,42 @@ window.PORTFOLIO_CONFIG = {
     ],
   },
 
-  // 8. SECTION LAYANAN PROMOSI SERVER MINECRAFT
+  // 8. SECTION ALUR KERJA / CARA ORDER (4 Langkah Naik dengan Animasi Garis SVG)
+  workflow: {
+    eyebrow: "05 · Alur Order",
+    heading: "Cara Kerja Kami",
+    description:
+      "Proses ringkas tanpa ribet dari brief awal hingga video promosi siap tayang di TikTok, Reels, dan YouTube Shorts.",
+    steps: [
+      {
+        title: "Kirim Brief",
+        description:
+          "Bagikan fitur unggulan server Minecraft, IP server, referensi gaya, dan footage gameplay lewat WhatsApp atau Discord.",
+      },
+      {
+        title: "Voice & Edit",
+        description:
+          "Faylorra merekam narasi voice over berkarakter sementara Lansers menggarap pacing, motion graphics, dan sound design.",
+      },
+      {
+        title: "Preview & Revisi",
+        description:
+          "Tonton draft lengkap dengan audio. Ajukan penyesuaian teks, ritme, atau detail fitur sesuai kuota revisi paketmu.",
+      },
+      {
+        title: "Siap Upload",
+        description:
+          "File final beresolusi tajam dikirim rapi dan siap langsung dipublikasikan untuk menarik pemain baru ke servermu.",
+      },
+    ],
+  },
+
+  // 9. SECTION LAYANAN PROMOSI SERVER MINECRAFT
   services: {
+    eyebrow: "06 · Paket Promosi",
     heading: "Layanan Promosi Server",
     description:
-      "Paket produksi video promosi Short-Form (maks 60 detik) khusus server Minecraft — sudah termasuk editing visual oleh Lanser dan voice over oleh Faylorra.",
+      "Paket produksi video promosi Short-Form (maks 60 detik) khusus server Minecraft — sudah termasuk editing visual oleh Lansers dan voice over oleh Faylorra.",
     plans: [
       {
         name: "Basic Short",
@@ -188,14 +219,14 @@ window.PORTFOLIO_CONFIG = {
         note: "Cocok untuk promosi rutin fitur server, showcase event mingguan, atau update gameplay singkat.",
         featured: false,
         features: [
-          "Editing visual rapi & pacing cepat oleh Lanser",
+          "Editing visual rapi & pacing cepat oleh Lansers",
           "Voice over promosi jernih oleh Faylorra",
           "Subtitle dinamis + musik latar & SFX dasar",
           "1× revisi minor",
         ],
         ctaLabel: "Pesan Basic Short",
         whatsappMessage:
-          "Halo Lanser & Faylorra! Saya tertarik pesan paket Basic Short Promosi Server Minecraft (Rp100.000 / video). Boleh diskusi detail servernya?",
+          "Halo Lansers & Faylorra! Saya tertarik pesan paket Basic Short Promosi Server Minecraft (Rp100.000 / video). Boleh diskusi detail servernya?",
       },
       {
         name: "Pro Short",
@@ -213,7 +244,7 @@ window.PORTFOLIO_CONFIG = {
         ],
         ctaLabel: "Pesan Pro Short",
         whatsappMessage:
-          "Halo Lanser & Faylorra! Saya tertarik pesan paket Pro Short Promosi Server Minecraft (Rp150.000 / video). Boleh diskusi konsep promosinya?",
+          "Halo Lansers & Faylorra! Saya tertarik pesan paket Pro Short Promosi Server Minecraft (Rp150.000 / video). Boleh diskusi konsep promosinya?",
       },
       {
         name: "Bundle Promosi",
@@ -230,32 +261,32 @@ window.PORTFOLIO_CONFIG = {
         ],
         ctaLabel: "Pesan Bundle Promosi",
         whatsappMessage:
-          "Halo Lanser & Faylorra! Saya tertarik pesan Paket Bundle Promosi Server Minecraft (4 video Pro — Rp480.000). Bagaimana alur pengerjaannya?",
+          "Halo Lansers & Faylorra! Saya tertarik pesan Paket Bundle Promosi Server Minecraft (4 video Pro — Rp480.000). Bagaimana alur pengerjaannya?",
       },
     ],
   },
 
-  // 9. SECTION KONTAK (Email, WhatsApp, Discord — custom sendiri di sini!)
+  // 10. SECTION KONTAK & FOOTER TICKER LAMBAT
   contact: {
+    eyebrow: "07 · Hubungi Kami",
     heading: "Mulai Promosimu",
-    lead: "Siap ramaikan server Minecraft kamu? Kirim detail server, footage gameplay, atau ide konsep — Lanser & Faylorra siap balas cepat lewat WhatsApp, Email, atau Discord.",
-    closingItems: [
-      "Promosi Server Minecraft",
-      "Lanser · Video Editor",
-      "Faylorra · Voice Actor",
-      "Mulai Rp100.000",
+    lead: "Siap ramaikan server Minecraft kamu? Kirim detail server, footage gameplay, atau ide konsep — Lansers & Faylorra siap balas cepat lewat WhatsApp, Email, atau Discord.",
+    closingWord: "Siap Tayang",
+    footerTicker: [
+      "Lansers × Faylorra",
+      "Layanan Promosi Server Minecraft",
+      "Video Editor & Voice Actor",
+      "Basic Rp100.000 · Pro Rp150.000",
       "Siap Tayang",
     ],
-    closingWord: "Siap Tayang",
 
     // GANTI DATA KONTAK DI BAWAH INI DENGAN MILIKMU SENDIRI:
     email: "editor@contoh-email.com",
     whatsapp: {
-      // Gunakan format kode negara tanpa tanda + atau spasi (contoh Indonesia: 6281234567890)
       number: "6281234567890",
       display: "+62 812-3456-7890",
       defaultMessage:
-        "Halo Lanser & Faylorra! Saya lihat portofolio promosi server Minecraft kalian dan tertarik untuk order video promosi.",
+        "Halo Lansers & Faylorra! Saya lihat portofolio promosi server Minecraft kalian dan tertarik untuk order video promosi.",
     },
     discord: {
       username: "lansers",

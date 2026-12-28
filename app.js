@@ -18,14 +18,9 @@
     return `https://wa.me/${num}${text ? `?text=${text}` : ''}`;
   };
 
-  const populateRibbon = (listEl, items) => {
-    if (!listEl || !Array.isArray(items) || !items.length) return;
-    listEl.innerHTML = '';
-    items.forEach((txt) => {
-      const li = document.createElement('li');
-      li.textContent = txt;
-      listEl.appendChild(li);
-    });
+  const setText = (sel, value) => {
+    const el = qs(sel);
+    if (el && value) el.textContent = value;
   };
 
   /* ==========================================================================
@@ -42,17 +37,16 @@
     el.textContent = cfg.brand.name;
   });
 
-  // Hero
-  const heroEyebrow = qs('#hero-eyebrow');
-  if (heroEyebrow && cfg.hero.eyebrow) heroEyebrow.textContent = cfg.hero.eyebrow;
-
+  // Hero full-width stacked PORTOFOLIO rows
   const line1 = cfg.hero.lineOne || 'Portofolio';
   const line2 = cfg.hero.lineTwo || 'Portofolio';
   qsa('[data-hero-line="1"]').forEach((el) => {
     el.textContent = line1;
+    el.style.setProperty('--len', String(Math.max(line1.length, 4)));
   });
   qsa('[data-hero-line="2"]').forEach((el) => {
     el.textContent = line2;
+    el.style.setProperty('--len', String(Math.max(line2.length, 4)));
   });
 
   // Images
@@ -72,10 +66,9 @@
   }
 
   // About section
-  const aboutLead = qs('#about-lead');
-  if (aboutLead) aboutLead.textContent = cfg.about.lead;
-  const aboutCta = qs('#about-cta');
-  if (aboutCta) aboutCta.textContent = cfg.about.ctaLabel;
+  setText('#about-eyebrow', cfg.about.eyebrow);
+  setText('#about-lead', cfg.about.lead);
+  setText('#about-cta', cfg.about.ctaLabel);
 
   const factsList = qs('#facts-list');
   if (factsList && Array.isArray(cfg.about.facts)) {
@@ -94,16 +87,15 @@
   }
 
   // Preview section (6 pure video cards, zero text overlay)
-  const previewHeading = qs('#preview-heading');
-  if (previewHeading) previewHeading.textContent = cfg.preview.heading;
-  const previewDesc = qs('#preview-desc');
-  if (previewDesc) previewDesc.textContent = cfg.preview.description;
-  const previewCta = qs('#preview-cta');
-  if (previewCta) previewCta.textContent = cfg.preview.ctaLabel;
+  setText('#preview-eyebrow', cfg.preview.eyebrow);
+  setText('#preview-heading', cfg.preview.heading);
+  setText('#preview-desc', cfg.preview.description);
+  setText('#preview-cta', cfg.preview.ctaLabel);
 
   const reelsTrack = qs('#reels-track');
   const videosData = Array.isArray(cfg.preview.videos) ? cfg.preview.videos : [];
   const cardVideos = [];
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reelsTrack) {
     videosData.forEach((item, index) => {
@@ -147,33 +139,22 @@
     });
   }
 
-  // Crew / Tim section — Interactive 3D Studio ID Cards ber-Lanyard
-  const crewHeading = qs('#crew-heading');
-  if (crewHeading && cfg.crew?.heading) crewHeading.textContent = cfg.crew.heading;
-  const crewDesc = qs('#crew-desc');
-  if (crewDesc && cfg.crew?.description) crewDesc.textContent = cfg.crew.description;
+  // Crew / Tim section — Luxury Double-Gold-Border 3D Press Pass ID Cards
+  setText('#crew-eyebrow', cfg.crew?.eyebrow);
+  setText('#crew-heading', cfg.crew?.heading);
+  setText('#crew-desc', cfg.crew?.description);
 
   const crewGrid = qs('#crew-grid');
   if (crewGrid && Array.isArray(cfg.crew?.members)) {
     crewGrid.innerHTML = '';
     const canHover = window.matchMedia('(hover: hover)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefix = cfg.crew.headerPrefix || 'MINECRAFT PROMO CREW';
 
     cfg.crew.members.forEach((member, idx) => {
-      const pass = document.createElement('article');
-      pass.className = 'id-pass';
-      pass.dataset.crewPass = String(idx);
-
-      const strap = document.createElement('div');
-      strap.className = 'id-pass__strap';
-      strap.setAttribute('aria-hidden', 'true');
-
-      const clasp = document.createElement('div');
-      clasp.className = 'id-pass__clasp';
-      clasp.setAttribute('aria-hidden', 'true');
-
-      const cardWrap = document.createElement('div');
+      const cardWrap = document.createElement('article');
       cardWrap.className = 'id-card';
+      cardWrap.setAttribute('data-reveal', '');
+      cardWrap.dataset.crewCard = String(idx);
 
       const trigger = document.createElement('button');
       trigger.type = 'button';
@@ -181,57 +162,48 @@
       trigger.setAttribute('aria-expanded', 'false');
       trigger.setAttribute(
         'aria-label',
-        `Kartu pengenal ${member.name}, ${member.role}. Tekan untuk balik kartu dan lihat detail peran.`
+        `Kartu pengenal ${member.name}, ${member.role}. Tekan untuk melihat detail peran.`
       );
 
       const flipper = document.createElement('div');
       flipper.className = 'id-card__flipper';
 
-      // Front face
+      // Front face (matches uploaded reference image)
       const front = document.createElement('div');
       front.className = 'id-card__face id-card__front';
       front.innerHTML = `
         <div class="id-card__glare" aria-hidden="true"></div>
         <div class="id-card__slot" aria-hidden="true"></div>
-        <div class="id-card__header">
-          <span class="id-card__org">${cfg.brand.name}</span>
-          <span class="id-card__code">${member.id}</span>
-        </div>
+        <p class="id-card__top-label">${prefix} · <span class="id-card__pass">${member.passLabel}</span></p>
+        <span class="id-card__role-pill">${member.role}</span>
         <figure class="id-card__photo-wrap">
-          <img src="${member.photo}" alt="${member.photoAlt || member.name}" width="800" height="900" loading="lazy">
+          <img src="${member.photo}" alt="${member.photoAlt || member.name}" width="410" height="284" loading="lazy">
         </figure>
-        <div class="id-card__identity">
-          <div class="id-card__name-row">
-            <h3 class="id-card__name">${member.name}</h3>
-            <span class="id-card__role">${member.role}</span>
+        <h3 class="id-card__name">${member.name}</h3>
+        <p class="id-card__tagline">${member.tagline}</p>
+        <div class="id-card__footer">
+          <span class="id-card__cta" aria-hidden="true">
+            <span>Lihat Detail Peran</span>
+            <span class="id-card__cta-arrow">→</span>
+          </span>
+          <div class="id-card__seal" aria-hidden="true">
+            <span class="id-card__holo"></span>
+            <span class="id-card__verified">${member.verifiedId}</span>
           </div>
-          <p class="id-card__tagline">${member.tagline}</p>
-        </div>
-        <div class="id-card__cue" aria-hidden="true">
-          <span>Lihat detail peran</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-            <path d="M16 16h5v5"></path>
-          </svg>
         </div>
       `;
 
-      // Back face
+      // Back face (matching double-gold-border Sapphire credential)
       const skillsHtml = (member.skills || []).map((s) => `<li>${s}</li>`).join('');
       const back = document.createElement('div');
       back.className = 'id-card__face id-card__back';
       back.innerHTML = `
         <div class="id-card__glare" aria-hidden="true"></div>
         <div class="id-card__slot" aria-hidden="true"></div>
-        <div class="id-card__header">
-          <span class="id-card__org">CREW CREDENTIAL</span>
-          <span class="id-card__code">${member.id}</span>
-        </div>
+        <p class="id-card__top-label">${prefix} · <span class="id-card__pass">${member.passLabel}</span></p>
         <div class="id-card__back-body">
-          <div>
-            <p class="id-card__back-name">${member.name}</p>
+          <div class="id-card__back-head">
+            <p class="id-card__name" style="margin:0">${member.name}</p>
             <span class="id-card__back-role">${member.role}</span>
           </div>
           <p class="id-card__bio">${member.bio}</p>
@@ -241,22 +213,23 @@
           </div>
           <div class="id-card__barcode" aria-hidden="true"></div>
         </div>
-        <div class="id-card__cue" aria-hidden="true">
-          <span>Balik kartu</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
+        <div class="id-card__footer">
+          <span class="id-card__cta" aria-hidden="true">
+            <span class="id-card__cta-arrow">←</span>
+            <span>Balik Kartu</span>
+          </span>
+          <div class="id-card__seal" aria-hidden="true">
+            <span class="id-card__holo"></span>
+            <span class="id-card__verified">${member.verifiedId}</span>
+          </div>
         </div>
       `;
 
       flipper.append(front, back);
       trigger.appendChild(flipper);
       cardWrap.appendChild(trigger);
-      pass.append(strap, clasp, cardWrap);
-      crewGrid.appendChild(pass);
+      crewGrid.appendChild(cardWrap);
 
-      // Flip on click/tap/keyboard
       trigger.addEventListener('click', () => {
         const next = trigger.getAttribute('aria-expanded') !== 'true';
         trigger.setAttribute('aria-expanded', String(next));
@@ -267,14 +240,13 @@
         );
       });
 
-      // 3D pointer tilt + metallic foil glare (desktop hover pointers & motion allowed only)
-      if (canHover && !reduced) {
+      if (canHover && !prefersReduced) {
         trigger.addEventListener('pointermove', (e) => {
           const rect = trigger.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width;
           const py = (e.clientY - rect.top) / rect.height;
-          const rx = (0.5 - py) * 14;
-          const ry = (px - 0.5) * 14;
+          const rx = (0.5 - py) * 12;
+          const ry = (px - 0.5) * 12;
           trigger.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
           trigger.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
           trigger.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
@@ -288,42 +260,114 @@
     });
   }
 
-  // Prinsip Kerja (Formal Playfair Display)
-  const principlesHeading = qs('#principles-heading');
-  if (principlesHeading) principlesHeading.textContent = cfg.principles.heading;
-  const principlesDesc = qs('#principles-desc');
-  if (principlesDesc) principlesDesc.textContent = cfg.principles.description;
+  // Prinsip Kerja (Full-width centered kinetic rubber-band Cinzel)
+  setText('#principles-eyebrow', cfg.principles.eyebrow);
+  setText('#principles-heading', cfg.principles.heading);
+  setText('#principles-desc', cfg.principles.description);
 
   const principlesList = qs('#principles-list');
   if (principlesList && Array.isArray(cfg.principles.items)) {
     principlesList.innerHTML = '';
-    cfg.principles.items.forEach((item, i) => {
+    cfg.principles.items.forEach((item) => {
       const li = document.createElement('li');
       li.className = 'value';
-      li.setAttribute('data-reveal', '');
-
-      const num = document.createElement('span');
-      num.className = 'value__num';
-      num.textContent = String(i + 1).padStart(2, '0');
 
       const h3 = document.createElement('h3');
-      h3.className = 'value__title';
-      h3.textContent = item.title;
+      h3.className = 'row';
+      const span = document.createElement('span');
+      span.className = 'fill';
+      span.style.setProperty('--len', String(Math.max(item.title.length, 6)));
+      span.setAttribute('data-rubber', '');
+      span.textContent = item.title;
+      h3.appendChild(span);
 
       const p = document.createElement('p');
       p.className = 'value__text';
       p.textContent = item.description;
 
-      li.append(num, h3, p);
+      li.append(h3, p);
       principlesList.appendChild(li);
     });
   }
 
+  // Alur Kerja / Cara Order (4 ascending steps + animated SVG path)
+  setText('#workflow-eyebrow', cfg.workflow?.eyebrow);
+  setText('#workflow-heading', cfg.workflow?.heading);
+  setText('#workflow-desc', cfg.workflow?.description);
+
+  const workflowList = qs('#workflow-list');
+  if (workflowList && Array.isArray(cfg.workflow?.steps)) {
+    workflowList.innerHTML = '';
+    const count = cfg.workflow.steps.length;
+    cfg.workflow.steps.forEach((st, i) => {
+      const li = document.createElement('li');
+      li.className = 'step';
+      li.style.setProperty('--i', String(i));
+      li.style.setProperty('--n', String(count));
+
+      const mark = document.createElement('span');
+      mark.className = 'step__mark';
+      mark.setAttribute('aria-hidden', 'true');
+
+      const num = document.createElement('span');
+      num.className = 'step__num';
+      num.textContent = `LANGKAH ${String(i + 1).padStart(2, '0')}`;
+
+      const h3 = document.createElement('h3');
+      h3.className = 'h3';
+      h3.textContent = st.title;
+
+      const p = document.createElement('p');
+      p.textContent = st.description;
+
+      li.append(mark, num, h3, p);
+      workflowList.appendChild(li);
+    });
+  }
+
+  // Build SVG connecting line for Alur Kerja
+  const stepsSec = qs('.steps');
+  const buildStepsPath = () => {
+    if (!stepsSec) return;
+    const wrap = qs('.steps__wrap', stepsSec);
+    const path = qs('.steps__line path', stepsSec);
+    const items = qsa('.step', stepsSec);
+    if (!wrap || !path || !items.length) return;
+    const at = (el) => {
+      let x = el.offsetWidth / 2;
+      let y = el.offsetHeight / 2;
+      for (let n = el; n && n !== wrap; n = n.offsetParent) {
+        x += n.offsetLeft;
+        y += n.offsetTop;
+      }
+      return [x, y];
+    };
+    const box = { width: wrap.clientWidth, height: wrap.clientHeight };
+    const pts = items.map((s) => at(qs('.step__mark', s) || s));
+    const a = pts[0];
+    const z = pts[pts.length - 1];
+    const column = pts.length < 2 || Math.abs(z[0] - a[0]) < 8;
+    const ends = column
+      ? [
+          [a[0], Math.max(0, a[1] - 20)],
+          [z[0], box.height],
+        ]
+      : [
+          [0, a[1] + 28],
+          [box.width, Math.max(6, z[1] - 24)],
+        ];
+    path.setAttribute(
+      'd',
+      'M' + [ends[0], ...pts, ends[1]].map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L')
+    );
+  };
+  buildStepsPath();
+  addEventListener('resize', buildStepsPath);
+
   // Layanan Promosi Server Minecraft
-  const servicesHeading = qs('#services-heading');
-  if (servicesHeading) servicesHeading.textContent = cfg.services.heading;
-  const servicesDesc = qs('#services-desc');
-  if (servicesDesc) servicesDesc.textContent = cfg.services.description;
+  setText('#services-eyebrow', cfg.services.eyebrow);
+  setText('#services-heading', cfg.services.heading);
+  setText('#services-desc', cfg.services.description);
 
   const plansGrid = qs('#plans-grid');
   if (plansGrid && Array.isArray(cfg.services.plans)) {
@@ -380,10 +424,9 @@
   }
 
   // Contact section
-  const contactHeading = qs('#contact-heading');
-  if (contactHeading) contactHeading.textContent = cfg.contact.heading;
-  const contactLead = qs('#contact-lead');
-  if (contactLead) contactLead.textContent = cfg.contact.lead;
+  setText('#contact-eyebrow', cfg.contact.eyebrow);
+  setText('#contact-heading', cfg.contact.heading);
+  setText('#contact-lead', cfg.contact.lead);
 
   const emailLink = qs('#contact-email');
   if (emailLink) {
@@ -402,8 +445,7 @@
   const waBtn = qs('#contact-wa-btn');
   if (waBtn) waBtn.href = waHref;
 
-  const discordValue = qs('#contact-discord');
-  if (discordValue) discordValue.textContent = cfg.contact.discord.username;
+  setText('#contact-discord', cfg.contact.discord.username);
 
   const discordInviteBtn = qs('#contact-discord-link');
   if (discordInviteBtn) {
@@ -415,31 +457,33 @@
     }
   }
 
-  populateRibbon(qs('#contact-ribbon-list'), cfg.contact.closingItems);
   const closingWord = qs('#closing-word');
   if (closingWord) {
-    closingWord.textContent = cfg.contact.closingWord || 'Siap Tayang';
+    const word = cfg.contact.closingWord || 'Siap Tayang';
+    closingWord.textContent = word;
+    closingWord.style.setProperty('--len', String(Math.max(word.length, 6)));
   }
 
-  // Footer static ribbon & bio
-  populateRibbon(qs('#footer-ribbon-list'), [
-    cfg.brand.name,
-    'Layanan Promosi Server Minecraft',
-    'Mulai Rp100.000',
-    cfg.contact.closingWord || 'Siap Tayang',
-  ]);
-  const footerAbout = qs('#footer-about');
-  if (footerAbout) footerAbout.textContent = cfg.brand.footerBio;
-  const footerCopy = qs('#footer-copy');
-  if (footerCopy) {
-    footerCopy.textContent = `© ${cfg.brand.copyrightYear} ${cfg.brand.name} — Layanan Promosi Server Minecraft`;
+  // Footer continuous slow ticker
+  const footerTickerTrack = qs('#footer-ticker-track');
+  if (footerTickerTrack && Array.isArray(cfg.contact.footerTicker)) {
+    footerTickerTrack.innerHTML = '';
+    cfg.contact.footerTicker.forEach((txt) => {
+      const span = document.createElement('span');
+      span.textContent = txt;
+      footerTickerTrack.appendChild(span);
+    });
   }
+  setText('#footer-about', cfg.brand.footerBio);
+  setText(
+    '#footer-copy',
+    `© ${cfg.brand.copyrightYear} ${cfg.brand.name} — Layanan Promosi Server Minecraft`
+  );
 
   /* ==========================================================================
    * 2. INTERACTIVE CONTROLS (Theme Switch, Menu, Discord Copy, Lightbox)
    * ========================================================================== */
 
-  // Light <-> Dark Theme Switcher with smooth @property accent transition
   const themeToggle = qs('#theme-toggle');
   if (themeToggle) {
     let themeTimer = null;
@@ -461,9 +505,8 @@
     themeToggle.addEventListener('click', () => {
       const isDark = root.getAttribute('data-theme') === 'dark';
       const nextTheme = isDark ? 'light' : 'dark';
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (!reduced) {
+      if (!prefersReduced) {
         root.classList.add('theme-transitioning');
         clearTimeout(themeTimer);
         themeTimer = setTimeout(() => {
@@ -562,7 +605,7 @@
     });
   }
 
-  // Native <dialog> Video Lightbox (auto-adapts 9:16 vertical & 16:9 landscape videos)
+  // Native <dialog> Video Lightbox
   const lightbox = qs('#reel-lightbox');
   const lbFrame = qs('.lightbox__frame');
   const lbVideo = qs('#lightbox-video');
@@ -669,7 +712,7 @@
     });
   }
 
-  // Horizontal scroll buttons (active on mobile & reduced-motion)
+  // Mobile / reduced-motion horizontal scroll controls
   const reelsPin = qs('.reels__pin');
   const reelsPrevBtn = qs('#reels-prev');
   const reelsNextBtn = qs('#reels-next');
@@ -686,10 +729,8 @@
   }
 
   /* ==========================================================================
-   * 3. VIDEO AUTOPLAY ON VISIBILITY (Respects prefers-reduced-motion)
+   * 3. VIDEO AUTOPLAY ON VISIBILITY
    * ========================================================================== */
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const syncCardVideoPlayback = () => {
     const canPlay = !prefersReduced && (!lightbox || !lightbox.open);
@@ -729,7 +770,7 @@
   document.addEventListener('lightbox:close', syncCardVideoPlayback);
 
   /* ==========================================================================
-   * 4. GSAP / LENIS EDITORIAL CHOREOGRAPHY (Respects prefers-reduced-motion)
+   * 4. GSAP / LENIS KINETIC CHOREOGRAPHY
    * ========================================================================== */
 
   if (!root.classList.contains('motion') || !window.gsap || !window.ScrollTrigger) {
@@ -740,13 +781,13 @@
   const hasSplit = !!window.SplitText;
   if (hasSplit) gsap.registerPlugin(SplitText);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  ScrollTrigger.addEventListener('refreshInit', buildStepsPath);
 
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
   const loaded = new Promise((r) =>
     document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })
   );
 
-  // Smooth scrolling with Lenis
   let lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ lerp: 0.11 });
@@ -788,7 +829,6 @@
     });
   });
 
-  // Hide header on downward scroll (never hide when menu open or focused inside)
   if (header) {
     ScrollTrigger.create({
       start: 0,
@@ -803,7 +843,7 @@
     });
   }
 
-  // Hero scroll diamond window reveal (desktop >= 768px only)
+  // Hero diamond window reveal + vertical stretch (exact Saturday Stampede choreography on desktop >= 768px)
   const heroSec = qs('.hero');
   if (heroSec) {
     const mmHero = gsap.matchMedia();
@@ -811,13 +851,14 @@
       const stack = qs('.hero__stack', heroSec);
       const win = qs('.hero__window', heroSec);
       const photo = qs('.hero__photo', heroSec);
+      const rows = qsa('.row', stack);
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: heroSec,
           start: 'top top',
-          end: '+=95%',
+          end: '+=105%',
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
@@ -827,14 +868,22 @@
       if (win) {
         tl.fromTo(
           win,
-          { '--dd': () => Math.min(innerWidth, innerHeight) * 0.2 + 'px' },
+          { '--dd': () => Math.min(innerWidth, innerHeight) * 0.22 + 'px' },
           { '--dd': () => Math.hypot(innerWidth, innerHeight) + 'px', ease: 'power2.in' },
           0
         );
       }
       const photos = [photo, win].filter(Boolean);
-      if (photos.length) tl.fromTo(photos, { scale: 1.06 }, { scale: 1 }, 0);
-      if (stack) tl.to(stack, { yPercent: -12, opacity: 0.25 }, 0);
+      if (photos.length) tl.fromTo(photos, { scale: 1.08 }, { scale: 1 }, 0);
+      if (rows.length) {
+        tl.fromTo(
+          rows,
+          { scaleY: 1 },
+          { scaleY: 1.48, transformOrigin: '50% 0%', stagger: 0.05, ease: 'power1.in' },
+          0
+        );
+      }
+      if (stack) tl.to(stack, { yPercent: -14 }, 0);
 
       return () => {
         tl.scrollTrigger?.kill();
@@ -860,34 +909,83 @@
     [...els].forEach((el) => io.observe(el));
   };
 
+  const whileVisible = (el, play, pause) =>
+    watch([el], (_, visible) => (visible ? play() : pause()), { once: false, margin: '0px' });
+
   Promise.all([loaded, fontsReady]).then(() => {
-    // Staggered Hero formal entrance
-    const heroWords = qsa('.hero__eyebrow, .hero__word');
-    if (heroWords.length) {
-      gsap.from(heroWords, {
-        y: 26,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+    buildStepsPath();
+
+    // Gentle character wave on Hero stacked PORTOFOLIO
+    if (heroSec && hasSplit) {
+      const chars = [];
+      qsa('.hero__stack .fill', heroSec).forEach((f) => {
+        chars.push(...SplitText.create(f, { type: 'chars' }).chars);
       });
+      if (chars.length) {
+        gsap.set(chars, { willChange: 'transform' });
+        const wave = gsap.to(chars, {
+          scaleY: 0.88,
+          transformOrigin: '50% 50%',
+          duration: 1.7,
+          ease: 'sine.inOut',
+          stagger: { each: 0.08, repeat: -1, yoyo: true },
+          paused: true,
+        });
+        whileVisible(
+          heroSec,
+          () => wave.play(),
+          () => wave.pause()
+        );
+      }
     }
 
-    // Reveal items (facts & Prinsip Kerja rows)
-    qsa('[data-reveal]').forEach((el) => {
-      gsap.set(el, { y: 24 });
+    // Continuous slow-tempo Footer ticker (never pauses on hover, steady slow flow)
+    qsa('[data-ticker]').forEach((t) => {
+      const track = qs('.ticker__track', t);
+      if (!track) return;
+      const items = [...track.children];
+      const w0 = track.scrollWidth;
+      if (!items.length || !w0) return;
+
+      const copies = Math.ceil(t.clientWidth / w0) + 2;
+      for (let c = 0; c < copies; c++) {
+        const frag = document.createDocumentFragment();
+        items.forEach((i) => {
+          const clone = i.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          frag.append(clone);
+        });
+        track.append(frag);
+      }
+
+      const speedPx = parseFloat(t.dataset.speed) || 24;
+      gsap.fromTo(
+        track,
+        { x: 0 },
+        {
+          x: -w0,
+          duration: w0 / speedPx,
+          ease: 'none',
+          repeat: -1,
+        }
+      );
+    });
+
+    // Reveal items (facts & ID cards)
+    qsa('[data-reveal]').forEach((el, idx) => {
+      gsap.set(el, { y: 30 });
       watch(
         [el],
         () =>
           gsap.to(el, {
             y: 0,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.7,
+            delay: el.dataset.crewCard ? Number(el.dataset.crewCard) * 0.12 : 0,
             ease: 'power3.out',
             clearProps: 'transform',
           }),
-        { margin: '0px 0px -2% 0px' }
+        { margin: '0px 0px -3% 0px' }
       );
     });
 
@@ -993,28 +1091,60 @@
       });
     }
 
-    // Damped pendulum lanyard swing entrance for Lanser & Faylorra ID Cards
-    const crewPasses = qsa('[data-crew-pass]');
-    if (crewPasses.length) {
-      crewPasses.forEach((pass, idx) => {
-        const startAngle = idx % 2 === 0 ? -7.5 : 7.5;
-        gsap.set(pass, { opacity: 0, y: -28, rotation: startAngle });
-        watch(
-          [pass],
-          () => {
-            const swing = gsap.timeline({ delay: idx * 0.14 });
-            swing
-              .to(pass, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0)
-              .to(pass, { rotation: -startAngle * 0.45, duration: 0.55, ease: 'sine.inOut' }, 0.12)
-              .to(pass, { rotation: startAngle * 0.18, duration: 0.45, ease: 'sine.inOut' })
-              .to(pass, { rotation: 0, duration: 0.4, ease: 'sine.out', clearProps: 'transform' });
-          },
-          { margin: '0px 0px -8% 0px' }
-        );
+    // Rubber-band kinetic characters on Prinsip Kerja (exact Saturday Stampede effect)
+    if (hasSplit) {
+      qsa('[data-rubber]').forEach((el) => {
+        const chars = SplitText.create(el, { type: 'chars' }).chars;
+        if (!chars.length) return;
+        gsap.set(chars, { transformOrigin: '50% 100%', willChange: 'transform' });
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: el.parentElement || el,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.4,
+            },
+          })
+          .fromTo(chars, { scaleY: 0.14 }, { scaleY: 1, ease: 'back.out(1.7)', duration: 1, stagger: 0.06 })
+          .to(chars, { scaleY: 1.32, ease: 'power2.in', duration: 1, stagger: 0.04 }, '+=0.4');
       });
     }
 
-    // Pricing cards subtle staggered rise
+    // Alur Kerja drawing SVG line + step reveal
+    if (stepsSec) {
+      const wrap = qs('.steps__wrap', stepsSec);
+      const path = qs('.steps__line path', stepsSec);
+      const stepEls = qsa('.step', stepsSec);
+      if (wrap && path && stepEls.length) {
+        const len = () => path.getTotalLength() || 1;
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 84%',
+            end: 'bottom 80%',
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        });
+        tl.fromTo(
+          path,
+          { strokeDasharray: () => len(), strokeDashoffset: () => len() },
+          { strokeDashoffset: 0, ease: 'none', duration: 1 },
+          0
+        );
+        stepEls.forEach((s, i) =>
+          tl.fromTo(
+            s,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' },
+            (i / stepEls.length) * 0.85
+          )
+        );
+      }
+    }
+
+    // Pricing cards subtle rise
     const plansContainer = qs('#plans-grid');
     if (plansContainer) {
       const cards = qsa('[data-rise]', plansContainer);
@@ -1031,28 +1161,25 @@
       });
     }
 
-    // Contact photo subtle zoom settle
+    // Contact photo & giant closing word
     const contactSec = qs('.contact');
     if (contactSec) {
+      const type = qs('.contact__type .fills', contactSec);
       const photo = qs('.contact__photo', contactSec);
+      const st = { trigger: contactSec, start: 'top bottom', end: 'top top', scrub: 0.6 };
+      if (type) gsap.fromTo(type, { yPercent: 48 }, { yPercent: 0, ease: 'none', scrollTrigger: st });
       if (photo) {
         gsap.fromTo(
           photo,
           { scale: 1.12 },
-          {
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: contactSec,
-              start: 'top bottom',
-              end: 'bottom bottom',
-              scrub: 0.6,
-            },
-          }
+          { scale: 1, ease: 'none', scrollTrigger: { ...st, end: 'bottom bottom' } }
         );
       }
     }
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    requestAnimationFrame(() => {
+      buildStepsPath();
+      ScrollTrigger.refresh();
+    });
   });
 })();
